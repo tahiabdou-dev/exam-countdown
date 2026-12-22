@@ -1,0 +1,4 @@
+# No build step: publish this folder as it is.
+[build]
+  publish = "."
+  functions = "netlify/functions"

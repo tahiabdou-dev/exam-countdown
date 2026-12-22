@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Countdown</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Exam Countdown</h1>
+      <p>Add your exams and see how many days are left.</p>
+    </header>
+
+    <section id="tip-card" aria-labelledby="tip-title">
+      <div class="tip-head">
+        <h2 id="tip-title">Study tip of the day</h2>
+        <span id="tip-badge" hidden>offline tip</span>
+      </div>
+      <p id="tip-text">Loading the tip...</p>
+    </section>
+
+    <p id="storage-error" class="error" role="alert"></p>
+
+    <form id="exam-form" novalidate>
+      <div class="field">
+        <label for="module">Module</label>
+        <input id="module" type="text" maxlength="80" autocomplete="off"
+               placeholder="Example: Algebra 1" aria-describedby="module-error">
+        <p id="module-error" class="error"></p>
+      </div>
+
+      <div class="field half">
+        <label for="date">Date</label>
+        <input id="date" type="date" aria-describedby="date-error">
+        <p id="date-error" class="error"></p>
+      </div>
+
+      <div class="field half">
+        <label for="time">Time</label>
+        <input id="time" type="time" aria-describedby="time-error">
+        <p id="time-error" class="error"></p>
+      </div>
+
+      <div class="field">
+        <label for="room">Room (optional)</label>
+        <input id="room" type="text" maxlength="40" autocomplete="off"
+               placeholder="Example: Amphi B">
+      </div>
+
+      <button type="submit" class="primary">Add exam</button>
+    </form>
+
+    <section aria-labelledby="exams-title">
+      <h2 id="exams-title" tabindex="-1">My exams</h2>
+      <p id="empty">No exams here. Add an exam with the form above.</p>
+      <ul id="exam-list"></ul>
+    </section>
+
+    <section id="done-section" aria-labelledby="done-title" hidden>
+      <h2 id="done-title">Done</h2>
+      <ul id="done-list"></ul>
+    </section>
+  </main>
+
+  <div id="message" role="status">
+    <span id="message-text"></span>
+    <button id="message-undo" type="button" hidden>Undo</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+:root {
+  --ink: #17302a;
+  --muted: #52665f;
+  --page: #f1f5f3;
+  --card: #ffffff;
+  --line: #c5d1cc;
+  --green: #0b6b4f;
+  --red: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Phone first: one narrow column. Space at the bottom for the message bar. */
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 6rem;
+}
+
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+h2 { margin: 2rem 0 0.75rem; font-size: 1.25rem; }
+h2:focus { outline: none; }
+header p { margin: 0.25rem 0 1.25rem; color: var(--muted); }
+
+/* Study tip */
+#tip-card {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  background: #fff6d8;
+  border: 1px solid #e3cf8f;
+  border-radius: 0.75rem;
+}
+
+.tip-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; }
+.tip-head h2 { margin: 0; font-size: 1rem; }
+#tip-text { margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+
+#tip-badge {
+  padding: 0.05rem 0.6rem;
+  color: #fff;
+  background: var(--muted);
+  border-radius: 1rem;
+  font-size: 0.8rem;
+}
+
+/* Form */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 0.75rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.field { grid-column: 1 / -1; min-width: 0; }
+.half { grid-column: span 1; }
+
+label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+
+input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;               /* 16px, so iPhones do not zoom in */
+  color: inherit;
+  background: #fff;
+  border: 1px solid #7b8e87;
+  border-radius: 0.5rem;
+}
+
+input[aria-invalid="true"] { border: 2px solid var(--red); }
+
+.error { margin: 0.25rem 0 0; color: var(--red); font-size: 0.95rem; }
+.error:empty { display: none; }
+
+/* Buttons */
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #7b8e87;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button.primary {
+  grid-column: 1 / -1;
+  min-height: 3rem;
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+button.delete { color: var(--red); }
+
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+
+/* Exam cards */
+ul { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+
+.exam {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.exam h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.exam p { margin: 0.15rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.exam .days { margin: 0 0 0.25rem; color: var(--green); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.exam.soon .days { color: var(--red); }
+.exam.passed .days, .exam.done .days { color: var(--muted); font-size: 1.1rem; }
+
+.actions { display: flex; gap: 0.6rem; margin-top: 0.85rem; }
+.actions button { flex: 1; }
+
+#empty { margin: 0; color: var(--muted); }
+
+/* Message at the bottom of the screen */
+#message {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 0.6rem;
+  visibility: hidden;
+}
+
+#message.show { visibility: visible; }
+#message-text { min-width: 0; overflow-wrap: anywhere; }
