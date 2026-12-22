@@ -278,3 +278,10 @@ document.addEventListener("visibilitychange", render);
 
 render();
 showTip();
+
+// Save the app for offline use. This needs a website, not a double-clicked file.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch((error) => {
+    console.warn("Offline mode is not available:", error);
+  });
+}

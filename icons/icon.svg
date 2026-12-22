@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full background and a centred drawing, so phones can cut any shape. -->
+  <rect width="512" height="512" fill="#0b6b4f"/>
+  <rect x="136" y="150" width="240" height="226" rx="28" fill="#ffffff"/>
+  <path d="M136 178a28 28 0 0 1 28-28h184a28 28 0 0 1 28 28v38H136z" fill="#ffd65c"/>
+  <path d="M196 126v44M316 126v44" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <path d="M200 296l40 40 74-78" fill="none" stroke="#0b6b4f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
